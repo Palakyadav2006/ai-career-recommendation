@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Career Recommendation</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+.container {
+  width: 400px;
+  margin: 80px auto;
+  background: white;
+  color: black;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+  text-align: center;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #667eea;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#results {
+  margin-top: 20px;
+  padding: 10px;
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>AI Career Recommendation</h1>
+
+<div class="container">
+<form id="user-form">
+
+<input type="text" id="name" placeholder="Enter Name" required>
+
+<input type="text" id="skills" placeholder="Skills (comma separated)" required>
+
+<input type="text" id="interests" placeholder="Interests (comma separated)" required>
+
+<select id="academic-performance">
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+</select>
+
+<button type="submit">Get Recommendation</button>
+
+</form>
+
+<div id="results"></div>
+</div>
+
+<script>
+document.getElementById('user-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById('name').value,
+    skills: document.getElementById('skills').value.split(','),
+    interests: document.getElementById('interests').value.split(','),
+    academicPerformance: document.getElementById('academic-performance').value
+  };
+
+  const response = await fetch('/recommend', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+
+  document.getElementById('results').innerHTML = `
+    <b>Career:</b> ${result.recommendedCareer}<br>
+    <b>Skill Gaps:</b> ${result.skillGaps.join(', ')}<br>
+    <b>Roadmap:</b> ${result.learningRoadmap.join(', ')}
+  `;
+});
+</script>
+
+</body>
+</html>
